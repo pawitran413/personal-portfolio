@@ -1,0 +1,1000 @@
+<!doctype html>
+<html class="scroll-smooth" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<title>ARYA — UI/UX Designer &amp; Art Director</title>
+		<!-- Google Fonts: Space Grotesk & Space Mono for precise Swiss/editorial typography -->
+		<link href="https://fonts.googleapis.com" rel="preconnect" />
+		<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Tailwind CSS CDN with forms and container queries -->
+		<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+		<!-- Tailwind Configuration matching the Swiss minimal editorial palette -->
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: {
+							paper: "#F3F2EE",
+							"paper-dark": "#ECEAE4",
+							ink: "#111111",
+							"ink-muted": "#555552",
+							"rule-line": "#D5D3CD",
+							"rule-line-subtle": "#E5E3DE",
+						},
+						fontFamily: {
+							sans: [
+								'"Space Grotesk"',
+								"-apple-system",
+								"BlinkMacSystemFont",
+								"sans-serif",
+							],
+							mono: ['"Space Mono"', "monospace"],
+						},
+						letterSpacing: {
+							tightest: "-0.04em",
+							tighter: "-0.025em",
+							"widest-tech": "0.18em",
+						},
+					},
+				},
+			};
+		</script>
+		<!-- Global Base Styles & Paper Texture Simulation -->
+		<style data-purpose="editorial-foundations">
+			body {
+				background-color: #f3f2ee;
+				color: #111111;
+				background-image: radial-gradient(#111111 0.45px, transparent 0.45px);
+				background-size: 24px 24px;
+				background-position: 0 0;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+			}
+
+			::selection {
+				background-color: #111111;
+				color: #f3f2ee;
+			}
+
+			/* Subtle fine technical grid line helpers */
+			.grid-cross {
+				position: relative;
+			}
+			.grid-cross::before {
+				content: "+";
+				position: absolute;
+				font-family: "Space Mono", monospace;
+				font-size: 14px;
+				line-height: 1;
+				color: #8c8a82;
+				pointer-events: none;
+			}
+			.cross-top-left::before {
+				top: -7px;
+				left: -5px;
+			}
+			.cross-top-right::before {
+				top: -7px;
+				right: -5px;
+			}
+			.cross-bottom-left::before {
+				bottom: -7px;
+				left: -5px;
+			}
+			.cross-bottom-right::before {
+				bottom: -7px;
+				right: -5px;
+			}
+		</style>
+		<!-- Interactive Button & Card Transitions -->
+		<style data-purpose="component-interactions">
+			.paper-box-button {
+				transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+			}
+			.paper-box-button:hover {
+				background-color: #111111;
+				color: #f3f2ee;
+				transform: translate(-1px, -1px);
+				box-shadow: 2px 2px 0px rgba(17, 17, 17, 0.3);
+			}
+			.project-card:hover .project-image-box {
+				border-color: #111111;
+			}
+			.project-card:hover .project-headline {
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+		</style>
+	</head>
+	<body
+		class="font-sans min-h-screen text-ink border-x border-rule-line max-w-360 mx-auto shadow-sm relative"
+	>
+		<!-- BEGIN: NavigationHeader -->
+		<!-- Top technical status bar and primary site navigation -->
+		<header
+			class="border-b border-rule-line bg-paper/90 backdrop-blur-sm sticky top-0 z-50"
+		>
+			<!-- Sub-bar: Technical Coordinates & Reference Markings -->
+			<!-- <div
+				class="px-6 md:px-10 py-2 border-b border-rule-line-subtle flex items-center justify-between text-xs font-mono text-ink-muted"
+			>
+				<div class="flex items-center space-x-6">
+					<span class="">/ 20 26 /</span>
+					<span class="hidden sm:inline-block tracking-widest text-[11px]"
+						>[ PORTFOLIO &amp; ARCHIVE ]</span
+					>
+				</div>
+				<div class="flex items-center space-x-4">
+					<span
+						class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider"
+					>
+						<span
+							class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"
+						></span>
+						Available for Q3/Q4 Projects
+					</span>
+					<span class="font-mono text-ink font-semibold tracking-widest"
+						>+++</span
+					>
+				</div>
+			</div> -->
+			<!-- Main Navigation Bar -->
+			<div class="px-6 md:px-10 py-5 flex items-center justify-between">
+				<!-- Studio Identifier -->
+				<a class="group flex items-center space-x-3" href="#top">
+					<span class="font-bold tracking-tight text-lg uppercase font-sans"
+						>Amin Bagus Pawitran</span
+					>
+					<!-- <span class="text-xs font-mono text-ink-muted group-hover:text-ink"
+						>/ Studio 01</span
+					> -->
+				</a>
+				<!-- Navigation Links -->
+				<nav
+					class="hidden md:flex items-center space-x-8 text-xs font-mono tracking-wider uppercase"
+				>
+					<a class="hover:text-ink-muted transition-colors" href="#works"
+						>[ 01 ] Works</a
+					>
+					<a class="hover:text-ink-muted transition-colors" href="#services"
+						>[ 02 ] Capabilities</a
+					>
+					<a class="hover:text-ink-muted transition-colors" href="#timeline"
+						>[ 03 ] Experience</a
+					>
+					<a class="hover:text-ink-muted transition-colors" href="#contact"
+						>[ 04 ] Inquire</a
+					>
+				</nav>
+				<!-- Action Button -->
+				<a
+					class="paper-box-button border border-ink px-4 py-2 text-xs font-mono uppercase tracking-wider inline-block"
+					href="#contact"
+				>
+					Start a Project
+				</a>
+			</div>
+		</header>
+		<!-- END: NavigationHeader -->
+		<!-- BEGIN: HeroSection -->
+		<!-- Hero Section echoing Reference Image 1 Layout -->
+		<section
+			class="border-b border-rule-line relative px-6 md:px-12 py-16 md:py-28 lg:py-36 bg-paper"
+			id="top"
+		>
+			<!-- Decorative Corner Markers -->
+			<div
+				class="absolute top-4 left-4 font-mono text-xs text-ink-muted select-none"
+			>
+				+
+			</div>
+			<div
+				class="absolute top-4 right-4 font-mono text-xs text-ink-muted select-none"
+			>
+				+++
+			</div>
+			<div
+				class="absolute bottom-4 left-4 font-mono text-xs text-ink-muted select-none"
+			>
+				+
+			</div>
+			<div
+				class="absolute bottom-4 right-4 font-mono text-xs text-ink-muted select-none"
+			>
+				+
+			</div>
+			<div class="max-w-5xl">
+				<!-- Technical Eyebrow Header -->
+				<!-- <p
+					class="font-mono text-xs sm:text-sm tracking-widest uppercase text-ink-muted mb-6"
+				>
+					We Are Calling / Human-Centric Systems
+				</p> -->
+				<p
+					class="font-mono text-xs sm:text-sm tracking-widest uppercase text-ink-muted mb-6"
+				>
+					Portfolio & Archive
+				</p>
+				<!-- Monumental Headline as seen in reference image -->
+				<h1
+					class="text-5xl sm:text-7xl lg:text-9xl font-semibold tracking-tightest leading-[0.92] text-ink mb-8"
+				>
+					Amin Bagus Pawitran
+				</h1>
+				<!-- Bracketed Sub-headline tag -->
+				<div
+					class="inline-block font-mono text-sm sm:text-base tracking-wider uppercase mb-10 text-ink bg-paper border border-rule-line px-3 py-1.5"
+				>
+					[ ELECTRICAL ENGINEERING GRADUATE | FULLSTACK WEB DEVELOPER ]
+				</div>
+				<!-- Introductory Bio Text -->
+				<p
+					class="max-w-2xl text-lg sm:text-xl font-normal leading-relaxed text-ink-muted mb-12 font-sans"
+				>
+					Translating complex systemic challenges into reductive, tactile
+					digital interfaces, multi-platform design systems, and digital product
+					paradigms.
+				</p>
+				<!-- Quick Action Box / Direct Application Link -->
+				<div
+					class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pt-4 border-t border-rule-line-subtle"
+				>
+					<a
+						class="paper-box-button border border-ink px-6 py-3.5 font-mono text-xs sm:text-sm tracking-widest uppercase inline-flex items-center gap-3"
+						href="#works"
+					>
+						<span class="">Explore Works</span>
+						<span class="text-xs">↓</span>
+					</a>
+					<a
+						class="paper-box-button border border-rule-line bg-paper-dark/60 hover:bg-ink hover:text-paper px-6 py-3.5 font-mono text-xs sm:text-sm tracking-widest lowercase inline-flex items-center"
+						href="mailto:hello@aryadesign.studio"
+					>
+						aryawirawan.design/contact
+					</a>
+				</div>
+			</div>
+		</section>
+		<!-- END: HeroSection -->
+		<!-- BEGIN: SelectedWorksSection -->
+		<!-- Section [ 01 ]: Curated Portfolio Case Studies -->
+		<section class="border-b border-rule-line bg-paper" id="works">
+			<!-- Section Header Bar -->
+			<div
+				class="px-6 md:px-12 py-6 border-b border-rule-line flex flex-col md:flex-row md:items-center justify-between gap-2"
+			>
+				<div class="flex items-center space-x-4">
+					<span class="font-mono text-xs font-bold text-ink">[ 01 ]</span>
+					<h2
+						class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+					>
+						Selected Works &amp; Case Studies
+					</h2>
+				</div>
+				<div class="font-mono text-xs text-ink-muted">2024 — 2026 ARCHIVE</div>
+			</div>
+			<!-- Works Grid: 2 columns editorial grid with hairline dividers -->
+			<div
+				class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule-line"
+			>
+				<!-- Project 01 -->
+				<article
+					class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
+				>
+					<div>
+						<div
+							class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
+						>
+							<span class="">[ 01.1 ]</span>
+							<span class="">FINTECH / PLATFORM</span>
+						</div>
+						<!-- Mockup Frame -->
+						<div
+							class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
+						>
+							<div
+								class="flex justify-between items-start font-mono text-[11px] text-ink-muted"
+							>
+								<span class="">LEDGER.OS // V2</span>
+								<span class="">+++</span>
+							</div>
+							<!-- Geometric Minimalist Wireframe Preview -->
+							<div class="space-y-3 my-auto">
+								<div
+									class="h-8 border border-ink/20 bg-paper/80 w-3/4 flex items-center px-3 font-mono text-xs"
+								>
+									$ 4,829,120.00 NET
+								</div>
+								<div class="grid grid-cols-3 gap-2">
+									<div
+										class="h-16 border border-rule-line bg-paper/60 p-2 flex flex-col justify-between"
+									>
+										<span class="font-mono text-[9px] text-ink-muted"
+											>ALPHA</span
+										>
+										<span class="font-bold text-xs">+18.4%</span>
+									</div>
+									<div
+										class="h-16 border border-rule-line bg-paper/60 p-2 flex flex-col justify-between"
+									>
+										<span class="font-mono text-[9px] text-ink-muted"
+											>BETA</span
+										>
+										<span class="font-bold text-xs">99.98%</span>
+									</div>
+									<div
+										class="h-16 border border-rule-line bg-paper/60 p-2 flex flex-col justify-between"
+									>
+										<span class="font-mono text-[9px] text-ink-muted"
+											>LATENCY</span
+										>
+										<span class="font-bold text-xs">12ms</span>
+									</div>
+								</div>
+							</div>
+							<div
+								class="flex justify-between items-center font-mono text-[10px] text-ink-muted pt-2 border-t border-rule-line"
+							>
+								<span class="">STABLE ASSET WORKFLOW</span>
+								<span class="">FIGMA DESIGN SYSTEM</span>
+							</div>
+						</div>
+						<h3
+							class="project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
+						>
+							Aethelgard Capital — Liquidity Command Platform
+						</h3>
+						<p class="text-ink-muted text-sm leading-relaxed mb-6 font-sans">
+							End-to-end interface overhaul for institutional algorithmic
+							traders. Re-architected multi-screen dashboard density, order
+							execution paradigms, and dark/light adaptive tokens.
+						</p>
+					</div>
+					<div
+						class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="font-mono text-xs text-ink-muted"
+							>UI ARCHITECTURE / WEB APP</span
+						>
+						<a
+							class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+							href="#contact"
+						>
+							View Case Study →
+						</a>
+					</div>
+				</article>
+				<!-- Project 02 -->
+				<article
+					class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
+				>
+					<div>
+						<div
+							class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
+						>
+							<span class="">[ 01.2 ]</span>
+							<span class="">SPATIAL COMPUTING / HARDWARE</span>
+						</div>
+						<!-- Mockup Frame -->
+						<div
+							class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
+						>
+							<div
+								class="flex justify-between items-start font-mono text-[11px] text-ink-muted"
+							>
+								<span class="">HORIZON SPATIAL UI</span>
+								<span class="">+++</span>
+							</div>
+							<!-- Spatial UI Diagram representation -->
+							<div
+								class="my-auto flex flex-col items-center justify-center py-4"
+							>
+								<div
+									class="w-32 h-32 rounded-full border border-dashed border-ink/40 flex items-center justify-center relative"
+								>
+									<div
+										class="w-20 h-20 border border-ink bg-paper flex items-center justify-center font-mono text-[11px]"
+									>
+										FIELD: 3D
+									</div>
+									<div
+										class="absolute -top-2 font-mono text-[9px] bg-paper px-1"
+									>
+										[ Z-INDEX 0 ]
+									</div>
+									<div
+										class="absolute -bottom-2 font-mono text-[9px] bg-paper px-1"
+									>
+										[ OCULAR ]
+									</div>
+								</div>
+							</div>
+							<div
+								class="flex justify-between items-center font-mono text-[10px] text-ink-muted pt-2 border-t border-rule-line"
+							>
+								<span class="">GESTURAL INPUT SYSTEM</span>
+								<span class="">VISIONOS PROTO</span>
+							</div>
+						</div>
+						<h3
+							class="project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
+						>
+							Kortex Audio — Spatial Soundscape Synthesizer
+						</h3>
+						<p class="text-ink-muted text-sm leading-relaxed mb-6 font-sans">
+							Spatial UI/UX design and interaction specifications for immersive
+							sound editing. Defined gesture-mapped parameter knobs, haptic
+							responses, and depth-aware window hierarchies.
+						</p>
+					</div>
+					<div
+						class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="font-mono text-xs text-ink-muted"
+							>SPATIAL UI / PROTOTYPING</span
+						>
+						<a
+							class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+							href="#contact"
+						>
+							View Case Study →
+						</a>
+					</div>
+				</article>
+			</div>
+			<!-- Secondary Project Row -->
+			<div
+				class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule-line border-t border-rule-line"
+			>
+				<!-- Project 03 -->
+				<article
+					class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
+				>
+					<div>
+						<div
+							class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
+						>
+							<span class="">[ 01.3 ]</span>
+							<span class="">MOBILITY &amp; AUTOMOTIVE</span>
+						</div>
+						<div
+							class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
+						>
+							<div
+								class="flex justify-between items-start font-mono text-[11px] text-ink-muted"
+							>
+								<span class="">VALENCE EV OS // CLUSTER</span>
+								<span class="">+++</span>
+							</div>
+							<div class="my-auto space-y-2">
+								<div
+									class="border border-ink p-3 bg-paper flex items-center justify-between font-mono text-xs"
+								>
+									<span class="">01. SPEED_CLUSTER</span>
+									<span class="font-bold">114 KM/H</span>
+								</div>
+								<div class="grid grid-cols-2 gap-2">
+									<div
+										class="border border-rule-line p-2 bg-paper text-[10px] font-mono"
+									>
+										AUTONOMY: ENGAGED
+									</div>
+									<div
+										class="border border-rule-line p-2 bg-paper text-[10px] font-mono"
+									>
+										BATTERY: 74% / 390KM
+									</div>
+								</div>
+							</div>
+							<div
+								class="flex justify-between items-center font-mono text-[10px] text-ink-muted pt-2 border-t border-rule-line"
+							>
+								<span class="">IN-VEHICLE INFOTAINMENT</span>
+								<span class="">DESIGN AUDIT</span>
+							</div>
+						</div>
+						<h3
+							class="project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
+						>
+							Valence Motors — In-Cabin Operating Interface
+						</h3>
+						<p class="text-ink-muted text-sm leading-relaxed mb-6 font-sans">
+							Minimal high-contrast instrument cluster and HUD design engineered
+							for high glance-value and zero-distraction driving states under
+							varied optical lighting conditions.
+						</p>
+					</div>
+					<div
+						class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="font-mono text-xs text-ink-muted"
+							>IN-VEHICLE UX / TELEMETRY</span
+						>
+						<a
+							class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+							href="#contact"
+						>
+							View Case Study →
+						</a>
+					</div>
+				</article>
+				<!-- Project 04 -->
+				<article
+					class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
+				>
+					<div>
+						<div
+							class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
+						>
+							<span class="">[ 01.4 ]</span>
+							<span class="">ECOMMERCE &amp; RETAIL</span>
+						</div>
+						<div
+							class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
+						>
+							<div
+								class="flex justify-between items-start font-mono text-[11px] text-ink-muted"
+							>
+								<span class="">MONOLITH ARCHIVE</span>
+								<span class="">+++</span>
+							</div>
+							<div class="my-auto text-center font-mono space-y-1">
+								<div
+									class="text-xs uppercase tracking-widest border-b border-rule-line pb-2"
+								>
+									CURATED CATALOGUE // [094 ITEMS]
+								</div>
+								<div class="text-[11px] text-ink-muted">
+									FILTER: BRUTALIST · CERAMICS · 1970-1990
+								</div>
+							</div>
+							<div
+								class="flex justify-between items-center font-mono text-[10px] text-ink-muted pt-2 border-t border-rule-line"
+							>
+								<span class="">HEADLESS STOREFRONT</span>
+								<span class="">NEXT.JS &amp; TAILWIND</span>
+							</div>
+						</div>
+						<h3
+							class="project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
+						>
+							Monolith Objects — Fine Artifacts Storefront
+						</h3>
+						<p class="text-ink-muted text-sm leading-relaxed mb-6 font-sans">
+							Editorial e-commerce experience celebrating rare architectural
+							furniture pieces through brutalist typography, micro-interactions,
+							and frictionless one-click acquisition.
+						</p>
+					</div>
+					<div
+						class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="font-mono text-xs text-ink-muted"
+							>E-COMMERCE / ART DIRECTION</span
+						>
+						<a
+							class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+							href="#contact"
+						>
+							View Case Study →
+						</a>
+					</div>
+				</article>
+			</div>
+		</section>
+		<!-- END: SelectedWorksSection -->
+		<!-- BEGIN: ServicesSection -->
+		<!-- Section [ 02 ]: What You Will Get & Capabilities (Direct layout adaptation of Reference Image 2) -->
+		<section class="border-b border-rule-line bg-paper" id="services">
+			<div class="grid grid-cols-1 lg:grid-cols-12">
+				<!-- Left Column: Big Section Headline mimicking Image 2 -->
+				<div
+					class="lg:col-span-5 p-6 md:p-12 lg:border-r border-rule-line flex flex-col justify-between"
+				>
+					<div>
+						<div class="font-mono text-xs text-ink-muted mb-6">
+							[ 02 ] SCOPE &amp; SERVICES
+						</div>
+						<h2
+							class="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tightest leading-none text-ink mb-6"
+						>
+							Services &amp;<br />
+							Capability
+						</h2>
+						<p
+							class="text-ink-muted text-base leading-relaxed max-w-md font-sans"
+						>
+							A comprehensive, rigorous design methodology spanning exploratory
+							research, design systems, and pixel-exact developer delivery.
+						</p>
+					</div>
+					<div class="hidden lg:block pt-12">
+						<div
+							class="border border-rule-line p-4 font-mono text-xs text-ink-muted space-y-1"
+						>
+							<p class="">// CORE TOOLSTACK:</p>
+							<p class="text-ink font-semibold">
+								FIGMA / FRAMER / TOKENS STUDIO / WEBFLOW / CSS3 / GIT
+							</p>
+						</div>
+					</div>
+				</div>
+				<!-- Right Column: Ordered Breakdowns with '+' bullet markers directly styled like reference 2 -->
+				<div class="lg:col-span-7 divide-y divide-rule-line">
+					<!-- Subsection A: What I Deliver -->
+					<div class="p-6 md:p-12">
+						<div class="flex items-center justify-between mb-6">
+							<div class="flex items-center space-x-3">
+								<span class="font-mono text-xs font-bold">[ 02.1 ]</span>
+								<h3
+									class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+								>
+									WHAT YOU WILL GET:
+								</h3>
+							</div>
+							<span class="font-mono text-xs text-ink-muted">+++</span>
+						</div>
+						<!-- Bulleted List with technical '+' markers -->
+						<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class="text-ink"
+									><strong class="text-ink font-semibold"
+										>Production-ready design tokens &amp; UI libraries</strong
+									>
+									built on strict component variables.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>High-fidelity responsive mobile, tablet, and desktop
+									prototypes in Figma &amp; code.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Exhaustive UX audits, conversion funnel teardowns, and user
+									testing synthesis.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Comprehensive developer handoff documentation with edge
+									cases, motion curves, and states.</span
+								>
+							</li>
+						</ul>
+					</div>
+					<!-- Subsection B: What I Do -->
+					<div class="p-6 md:p-12">
+						<div class="flex items-center justify-between mb-6">
+							<div class="flex items-center space-x-3">
+								<span class="font-mono text-xs font-bold">[ 02.2 ]</span>
+								<h3
+									class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+								>
+									WHAT I WILL DO:
+								</h3>
+							</div>
+							<span class="font-mono text-xs text-ink-muted">+++</span>
+						</div>
+						<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Design user-friendly, systematic, and aesthetically
+									uncompromising UI/UX and web interfaces.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Translate complex organizational requirements and client
+									needs into intuitive spatial mental models.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Work side-by-side with engineering leads to ensure exact 1:1
+									technical fidelity during implementation.</span
+								>
+							</li>
+						</ul>
+					</div>
+					<!-- Subsection C: Core Philosophy & Standards -->
+					<div class="p-6 md:p-12">
+						<div class="flex items-center justify-between mb-6">
+							<div class="flex items-center space-x-3">
+								<span class="font-mono text-xs font-bold">[ 02.3 ]</span>
+								<h3
+									class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+								>
+									DESIGN STANDARDS:
+								</h3>
+							</div>
+							<span class="font-mono text-xs text-ink-muted">+++</span>
+						</div>
+						<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Accessibility first (WCAG 2.1 AAA contrast and keyboard
+									navigation compliance).</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Zero visual bloat; radical reduction of friction in every
+									flow.</span
+								>
+							</li>
+							<li class="flex items-start space-x-4">
+								<span class="text-ink font-bold">+</span>
+								<span class=""
+									>Hyper-structured Swiss grid disciplines anchored in 4px/8px
+									baselines.</span
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- END: ServicesSection -->
+		<!-- BEGIN: TimelineSection -->
+		<!-- Section [ 03 ]: Career Timeline & Experience (mirroring the framed date boxes from image 1) -->
+		<section class="border-b border-rule-line bg-paper" id="timeline">
+			<div
+				class="px-6 md:px-12 py-6 border-b border-rule-line flex items-center justify-between"
+			>
+				<div class="flex items-center space-x-4">
+					<span class="font-mono text-xs font-bold text-ink">[ 03 ]</span>
+					<h2
+						class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+					>
+						Career Timeline &amp; Track Record
+					</h2>
+				</div>
+				<span class="font-mono text-xs text-ink-muted">/ 2020 — 2026 /</span>
+			</div>
+			<div
+				class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule-line"
+			>
+				<!-- Timeline Item 01 -->
+				<div class="p-6 md:p-10 flex flex-col justify-between space-y-8">
+					<div>
+						<!-- Date Stamp Box from reference image style -->
+						<div
+							class="border border-ink bg-paper px-4 py-2 font-mono text-xs tracking-wider inline-block mb-6"
+						>
+							2024 — PRESENT
+						</div>
+						<h3 class="text-xl font-bold tracking-tight text-ink mb-1">
+							Lead Product Designer
+						</h3>
+						<p class="font-mono text-xs text-ink-muted mb-4">
+							LAIN Creative Agency · Remote Worldwide
+						</p>
+						<p class="text-sm text-ink-muted leading-relaxed font-sans">
+							Directing digital experience design for international enterprise
+							clients in fintech, robotics, and creative software. Mentoring
+							junior UI/UX fellows and building internal design systems.
+						</p>
+					</div>
+					<div
+						class="font-mono text-[11px] text-ink-muted pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="">ROLE 01</span>
+						<span class="">ENTERPRISE OS</span>
+					</div>
+				</div>
+				<!-- Timeline Item 02 -->
+				<div class="p-6 md:p-10 flex flex-col justify-between space-y-8">
+					<div>
+						<div
+							class="border border-rule-line bg-paper px-4 py-2 font-mono text-xs tracking-wider inline-block mb-6 text-ink"
+						>
+							2022 — 2024
+						</div>
+						<h3 class="text-xl font-bold tracking-tight text-ink mb-1">
+							Senior UI/UX Designer
+						</h3>
+						<p class="font-mono text-xs text-ink-muted mb-4">
+							Studio Kroma · East Java, ID
+						</p>
+						<p class="text-sm text-ink-muted leading-relaxed font-sans">
+							Spearheaded multi-brand component libraries and mobile
+							applications for Asia-Pacific consumer brands. Increased client
+							conversion rates by an aggregate 34%.
+						</p>
+					</div>
+					<div
+						class="font-mono text-[11px] text-ink-muted pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="">ROLE 02</span>
+						<span class="">MOBILE &amp; WEB</span>
+					</div>
+				</div>
+				<!-- Timeline Item 03 -->
+				<div class="p-6 md:p-10 flex flex-col justify-between space-y-8">
+					<div>
+						<div
+							class="border border-rule-line bg-paper px-4 py-2 font-mono text-xs tracking-wider inline-block mb-6 text-ink"
+						>
+							2020 — 2022
+						</div>
+						<h3 class="text-xl font-bold tracking-tight text-ink mb-1">
+							Interaction Designer
+						</h3>
+						<p class="font-mono text-xs text-ink-muted mb-4">
+							Hyperform Labs · Surabaya
+						</p>
+						<p class="text-sm text-ink-muted leading-relaxed font-sans">
+							Authored user journeys, low and high-fidelity wireframing, and
+							interactive prototype testing across early-stage SaaS ventures.
+						</p>
+					</div>
+					<div
+						class="font-mono text-[11px] text-ink-muted pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+					>
+						<span class="">ROLE 03</span>
+						<span class="">PROTOTYPING</span>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- END: TimelineSection -->
+		<!-- BEGIN: ContactAndApplicationSection -->
+		<!-- Section [ 04 ]: How to Apply / Initiate Contact (Exact translation of reference 1 application box) -->
+		<section class="border-b border-rule-line bg-paper relative" id="contact">
+			<div class="px-6 md:px-12 py-16 md:py-24">
+				<div class="max-w-4xl mx-auto text-center md:text-left">
+					<div
+						class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-rule-line"
+					>
+						<div class="flex items-center space-x-3">
+							<span class="font-mono text-xs font-bold text-ink">[ 04 ]</span>
+							<span
+								class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+								>HOW TO COLLABORATE</span
+							>
+						</div>
+						<span class="font-mono text-xs text-ink-muted"
+							>DIRECT TRANSMISSION · STATUS: OPEN</span
+						>
+					</div>
+					<p
+						class="font-mono text-xs sm:text-sm tracking-widest uppercase text-ink-muted mb-3"
+					>
+						ACCESS THIS LINK AND TRANSMIT YOUR BRIEF
+					</p>
+					<!-- Big Headline CTA -->
+					<h2
+						class="text-4xl sm:text-6xl font-semibold tracking-tight text-ink mb-8"
+					>
+						Let's build something exceptional.
+					</h2>
+					<!-- Prominent Boxed Link inspired by Reference 1: "lainweb.com/internship" -->
+					<div class="my-8">
+						<a
+							class="paper-box-button border-2 border-ink inline-block px-8 py-5 text-xl sm:text-3xl font-mono tracking-tight bg-paper hover:bg-ink hover:text-paper shadow-sm"
+							href="mailto:hello@aryadesign.studio"
+						>
+							hello@aryadesign.studio
+						</a>
+					</div>
+					<p class="text-xs sm:text-sm font-mono text-ink-muted max-w-lg mt-6">
+						Currently taking selective contracts for Q3/Q4 2026. Design systems,
+						mobile apps, web applications, and art direction consulting.
+					</p>
+				</div>
+			</div>
+		</section>
+		<!-- END: ContactAndApplicationSection -->
+		<!-- BEGIN: Footer -->
+		<!-- Editorial Technical Footer mirroring Reference Image 1 & 2 bottom metadata bar -->
+		<footer class="bg-paper text-ink font-mono text-xs">
+			<!-- Meta details bar -->
+			<div
+				class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-rule-line divide-y sm:divide-y-0 sm:divide-x divide-rule-line"
+			>
+				<!-- Apply / Availability Column -->
+				<div class="p-6">
+					<span class="text-ink-muted block text-[11px] mb-2 uppercase"
+						>AVAILABILITY</span
+					>
+					<p class="font-bold text-ink">AVAILABLE NOW</p>
+					<p class="text-ink-muted text-[11px] mt-1">Accepting New Contracts</p>
+				</div>
+				<!-- Portfolio / Works Column -->
+				<div class="p-6">
+					<span class="text-ink-muted block text-[11px] mb-2 uppercase"
+						>CHECK MY WORKS AT:</span
+					>
+					<a
+						class="hover:underline font-bold block text-ink"
+						href="https://dribbble.com"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						dribbble.com/aryawirawan
+					</a>
+					<a
+						class="hover:underline text-[11px] text-ink-muted block mt-1"
+						href="https://read.cv"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						read.cv/aryawirawan
+					</a>
+				</div>
+				<!-- Contact / Phone Column -->
+				<div class="p-6">
+					<span class="text-ink-muted block text-[11px] mb-2 uppercase"
+						>CONTACT DIRECT:</span
+					>
+					<a
+						class="hover:underline font-bold block text-ink"
+						href="https://wa.me/6285161106010"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						+62 851-6110-6010 (WhatsApp)
+					</a>
+					<span class="text-[11px] text-ink-muted block mt-1"
+						>GMT+7 / Surabaya · East Java</span
+					>
+				</div>
+				<!-- Coordinates & Copyright Column -->
+				<div class="p-6 flex flex-col justify-between">
+					<div>
+						<span class="text-ink-muted block text-[11px] mb-2 uppercase"
+							>SYSTEM IDENTIFIER</span
+						>
+						<span class="font-bold text-ink tracking-widest"
+							>+++ ARYA-DESIGN // 2026</span
+						>
+					</div>
+					<div class="text-[10px] text-ink-muted mt-2">
+						ALL RIGHTS RESERVED © 2026
+					</div>
+				</div>
+			</div>
+			<!-- Bottom utility line -->
+			<div
+				class="px-6 md:px-12 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-ink-muted gap-2"
+			>
+				<div>
+					<span class=""
+						>STYLE ADAPTED FROM LAIN CREATIVE AGENCY SPEC // SWISS MONO 01</span
+					>
+				</div>
+				<div class="flex space-x-6">
+					<a class="hover:text-ink hover:underline" href="#top"
+						>BACK TO TOP ↑</a
+					>
+					<span class="">EST. 2020</span>
+				</div>
+			</div>
+		</footer>
+		<!-- END: Footer -->
+		<!-- Minor Interactive Enhancements -->
+		<script data-purpose="smooth-interaction">
+			// Optional technical coordinate logging in console for developer delight
+			console.log(
+				"%c [ 01 ] SYSTEM LOADED: ARYA UI/UX PORTFOLIO // 2026 ",
+				"background: #111; color: #F3F2EE; font-family: monospace; font-size: 11px; padding: 4px;",
+			);
+		</script>
+	</body>
+</html>
