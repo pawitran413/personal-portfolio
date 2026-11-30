@@ -1,12 +1,15 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
-import ProjectDetail from "../../components/ProjectDetail.astro";
+import ActinobaktereDetail from "../../components/details/ActinobaktereDetail.astro";
 ---
 
 <Layout title="Actinobaktere | Amin Bagus Pawitran">
 	<Header />
 	<main>
-		<ProjectDetail backHref="/#ai-depth"/>
+		<ActinobaktereDetail
+			backHref="/#ai-depth"
+			repoUrl="https://github.com/pawitran413/actinobaktere"
+		/>
 	</main>
 </Layout>

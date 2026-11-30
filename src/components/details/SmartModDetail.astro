@@ -1,0 +1,581 @@
+---
+interface Props {
+	demoUrl?: string;
+	repoWebUrl?: string;
+	repoMlUrl?: string;
+	backHref?: string;
+}
+
+const {
+	demoUrl = "https://commet-smartmod.pwtrn.dev/",
+	repoWebUrl = "https://github.com/pawitran413/ta-project-moderasiyt",
+	repoMlUrl = "https://github.com/pawitran413/ta-project-moderasiyt-backend-ml",
+	backHref = "/#works",
+} = Astro.props;
+
+const project = {
+	index: "01.2",
+	category: "Machine Learning · Web App",
+	tags: ["Tugas Akhir S1", "SVM", "Next.js", "FastAPI"],
+	title: "Commet SmartMod",
+	subtitle: "Sistem moderasi otomatis komentar judi online di YouTube",
+	lead: "Web app yang memindai komentar pada video YouTube, mengklasifikasikannya sebagai Spam (judi online) atau Normal dengan model SVM, lalu menyembunyikan komentar spam langsung lewat YouTube Data API.",
+};
+
+const background = [
+	"Berawal dari keresahan pribadi akan banyaknya komentar judi online di kolom komentar YouTube. Pengalaman itu saya angkat menjadi tugas akhir S1 Teknik Elektro, Universitas Jenderal Soedirman.",
+	"Komentar spam sering memakai karakter khusus yang sulit dideteksi filter bawaan YouTube, dan jumlahnya membuat moderasi manual sulit dilakukan. Karena itu saya membangun sistem berbasis machine learning yang belajar dari data berlabel, lengkap dengan antarmuka web agar pemilik channel bisa langsung memoderasi.",
+];
+
+const roles = {
+	me: [
+		"Mengerjakan projek end to end: dataset, model, backend ML, web app, dan deployment",
+		"Membangun dataset: paling banyak 40% dari dataset publik, sisanya saya scraping sendiri",
+		"Memberi label manual dan menyeimbangkan kelas data",
+		"Melatih dan mengevaluasi model SVM dan Naive Bayes",
+		"Menulis kode secara manual, dengan arahan dari AI",
+	],
+	ai: [
+		"Berperan sebagai mentor, bukan penulis kode",
+		"Menjelaskan konsep dan berdiskusi pada tahap awal perancangan",
+		"Memberi arahan, sementara saya yang menulis dan memutuskan implementasinya",
+	],
+};
+
+const decision = {
+	title: "SVM sebagai model utama, Naive Bayes sebagai pembanding",
+	body: "SVM dengan kernel linear dipilih karena akurasi dan F1-Score lebih tinggi di kedua kelas, false positive jauh lebih rendah (32 berbanding 129), dan precision kelas spam lebih tinggi (0,97 berbanding 0,88). Untuk sistem yang menyembunyikan komentar orang, mengurangi risiko overblocking komentar organik lebih penting daripada sekadar akurasi. Naive Bayes tetap ditampilkan berdampingan di halaman review sebagai referensi tambahan bagi pengguna.",
+};
+
+const features = [
+	"Login email dan password dengan verifikasi email, atau Google OAuth yang sekaligus menautkan channel YouTube.",
+	"Pemindaian komentar pada sebuah video YouTube, diklasifikasikan otomatis sebagai Spam atau Normal.",
+	"Hasil SVM dan Naive Bayes ditampilkan berdampingan di halaman review.",
+	"Moderasi: sembunyikan komentar yang terdeteksi spam langsung dari dashboard.",
+	"Riwayat moderasi dengan status tiap komentar (Menunggu Review atau Disembunyikan), dan ekspor CSV.",
+];
+
+const challenges = [
+	{
+		title: "Membangun dataset yang seimbang dan berlabel benar",
+		body: "Paling banyak 40% data berasal dari dataset publik. Sisanya saya scraping dari YouTube, saya beri label manual, lalu seimbangkan kelasnya. Hasil akhirnya 10.036 komentar: 5.004 normal (49,86%) dan 5.032 spam (50,14%).",
+	},
+	{
+		title: "Menjaga hasil prediksi sama antara training dan layanan",
+		body: "Preprocessing di backend sengaja dibuat identik dengan skrip yang dipakai saat training model (normalisasi karakter non-ASCII dengan unidecode). Ini penting karena spam judi sering memakai karakter khusus.",
+	},
+	{
+		title: "Memisahkan dua jalur autentikasi YouTube dan mengamankan moderasi",
+		body: "Pemindaian memakai API key biasa (baca data publik), sedangkan moderasi memakai OAuth milik pemilik channel. Aksinya memakai heldForReview, yang menyembunyikan komentar dari publik, bukan menghapus permanen.",
+	},
+	{
+		title: "Menjaga integritas data dan satu channel untuk satu akun",
+		body: "Komentar yang dipindai ulang tidak menggandakan data karena unique index gabungan user dan komentar. Channel YouTube juga unik secara global: bila sudah dipakai akun lain, penautan ditolak dengan pesan yang jelas.",
+	},
+];
+
+const metrics = [
+	["SVM (linear)", "Normal", "0,96", "0,97", "0,96"],
+	["SVM (linear)", "Spam", "0,97", "0,96", "0,96"],
+	["Naive Bayes", "Normal", "0,97", "0,87", "0,92"],
+	["Naive Bayes", "Spam", "0,88", "0,97", "0,93"],
+];
+
+const resultSummary = [
+	["Akurasi SVM", "96,36%"],
+	["Akurasi Naive Bayes", "92,18%"],
+	["False positive SVM / NB", "32 / 129"],
+];
+
+const architecture = [
+	"Browser",
+	"Next.js (Server Actions)",
+	"FastAPI (ML Backend)",
+	"YouTube Data API",
+];
+
+const stack = [
+	[
+		"Frontend dan web backend",
+		"Next.js 16 (App Router), React 19, TypeScript",
+		"Satu aplikasi untuk UI dan logika bisnis lewat server actions.",
+	],
+	[
+		"Styling",
+		"Tailwind CSS v4",
+		"Utilitas cepat dan konsisten untuk antarmuka dashboard.",
+	],
+	[
+		"Autentikasi",
+		"NextAuth v4 (JWT), Google OAuth",
+		"Login email atau Google, sekaligus menautkan channel YouTube.",
+	],
+	[
+		"Validasi dan email",
+		"Zod, Nodemailer",
+		"Validasi input server action dan pengiriman verifikasi email.",
+	],
+	[
+		"Database",
+		"MongoDB (Mongoose)",
+		"Menyimpan pengguna dan riwayat moderasi per komentar.",
+	],
+	[
+		"ML backend",
+		"FastAPI, scikit-learn, Python 3.10",
+		"Scraping, preprocessing, dan klasifikasi SVM dan Naive Bayes.",
+	],
+	[
+		"Integrasi YouTube",
+		"YouTube Data API v3 (API key dan OAuth)",
+		"Baca komentar dengan API key, moderasi dengan OAuth pemilik channel.",
+	],
+	[
+		"Deployment",
+		"Vercel (web), Azure Container App (backend ML)",
+		"Web dan backend ML dipisah agar bisa dideploy dan diskalakan sendiri.",
+	],
+];
+
+const limits = [
+	"Data latih dan uji hanya komentar YouTube berbahasa Indonesia, jadi performa pada bahasa atau pola spam baru belum terbukti.",
+	"Pemilik channel harus menambahkan akun bot sebagai moderator secara manual di YouTube Studio.",
+];
+---
+
+<section id="project-comet-smartmod" class="border-b border-rule-line bg-paper">
+	<!-- Section bar -->
+	<div
+		class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-rule-line px-6 md:px-12 py-6"
+	>
+		<div class="flex items-center space-x-4">
+			<span class="font-mono text-xs font-bold text-ink"
+				>[ {project.index} ]</span
+			>
+			<h2
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				Detail Proyek
+			</h2>
+		</div>
+		<span class="font-mono text-xs text-ink-muted">/ {project.category} /</span>
+	</div>
+
+	<!-- Hero detail -->
+	<div class="border-b border-rule-line p-6 md:p-12">
+		<div class="flex flex-wrap gap-2 mb-8">
+			{
+				project.tags.map((tag) => (
+					<span class="font-mono text-[11px] uppercase tracking-wider text-ink border border-rule-line px-3 py-1.5">
+						[ {tag} ]
+					</span>
+				))
+			}
+		</div>
+
+		<h3
+			class="font-grotesk text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tightest leading-none text-ink"
+		>
+			{project.title}
+		</h3>
+		<p
+			class="mt-4 font-mono text-xs sm:text-sm uppercase tracking-wider text-ink-muted max-w-2xl"
+		>
+			{project.subtitle}
+		</p>
+		<p
+			class="mt-8 font-grotesk text-lg sm:text-xl leading-relaxed text-ink-muted max-w-2xl"
+		>
+			{project.lead}
+		</p>
+
+		<div class="mt-10 flex flex-wrap items-center gap-3">
+			{
+				demoUrl && (
+					<a
+						href={demoUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="paper-box-button border border-ink px-6 py-3.5 font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+					>
+						Lihat Demo
+					</a>
+				)
+			}
+			{
+				repoWebUrl && (
+					<a
+						href={repoWebUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="paper-box-button border border-rule-line bg-paper-dark/60 px-6 py-3.5 font-mono text-xs sm:text-sm text-ink"
+					>
+						repo-web
+					</a>
+				)
+			}
+			{
+				repoMlUrl && (
+					<a
+						href={repoMlUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="paper-box-button border border-rule-line bg-paper-dark/60 px-6 py-3.5 font-mono text-xs sm:text-sm text-ink"
+					>
+						repo-backend-ml
+					</a>
+				)
+			}
+			<a
+				href={backHref}
+				class="paper-box-button border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink"
+			>
+				&larr; Kembali
+			</a>
+		</div>
+	</div>
+
+	<!-- Latar belakang + Peran -->
+	<div
+		class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule-line border-b border-rule-line"
+	>
+		<div class="lg:col-span-5 p-6 md:p-12">
+			<div class="flex items-center justify-between mb-6">
+				<span class="font-mono text-xs font-bold text-ink"
+					>[ A ] Latar Belakang</span
+				>
+				<span class="font-mono text-xs text-ink-muted">+++</span>
+			</div>
+			<div class="space-y-4">
+				{
+					background.map((p) => (
+						<p class="font-grotesk text-base leading-relaxed text-ink-muted">
+							{p}
+						</p>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="lg:col-span-7 divide-y divide-rule-line">
+			<div class="p-6 md:p-12">
+				<div class="flex items-center justify-between mb-6">
+					<span class="font-mono text-xs font-bold text-ink"
+						>[ B ] Peran Saya</span
+					>
+					<span class="font-mono text-[11px] uppercase text-ink-muted"
+						>Solo</span
+					>
+				</div>
+				<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+					{
+						roles.me.map((item) => (
+							<li class="flex items-start space-x-4">
+								<span class="font-bold text-ink">+</span>
+								<span>{item}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="p-6 md:p-12">
+				<div class="flex items-center justify-between mb-6">
+					<span class="font-mono text-xs font-bold text-ink"
+						>[ C ] Peran AI</span
+					>
+					<span class="font-mono text-xs text-ink-muted">+++</span>
+				</div>
+				<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+					{
+						roles.ai.map((item) => (
+							<li class="flex items-start space-x-4">
+								<span class="font-bold text-ink">+</span>
+								<span>{item}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<!-- Keputusan teknis -->
+	<div class="border-b border-rule-line p-6 md:p-12">
+		<p
+			class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink-muted mb-4"
+		>
+			// Keputusan teknis
+		</p>
+		<h4
+			class="font-grotesk text-2xl sm:text-3xl font-semibold tracking-tight text-ink max-w-3xl"
+		>
+			{decision.title}
+		</h4>
+		<p
+			class="mt-4 font-grotesk text-base leading-relaxed text-ink-muted max-w-2xl"
+		>
+			{decision.body}
+		</p>
+	</div>
+
+	<!-- Arsitektur -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 02 ]</span> Arsitektur
+			</span>
+			<span class="font-mono text-xs text-ink-muted">+++</span>
+		</div>
+		<div
+			class="grid border-b border-rule-line md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-rule-line"
+		>
+			{
+				architecture.map((node, i) => (
+					<div class="p-6 md:p-10 flex flex-col space-y-4">
+						<span class="self-start font-mono text-xs border border-rule-line px-4 py-2 text-ink">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-ink">
+							{node}
+						</p>
+					</div>
+				))
+			}
+		</div>
+		<p
+			class="px-6 md:px-12 py-6 font-grotesk text-sm leading-relaxed text-ink-muted max-w-3xl"
+		>
+			Next.js tidak memanggil YouTube Data API langsung untuk scraping atau
+			moderasi. Keduanya didelegasikan ke backend ML. Satu-satunya panggilan
+			langsung adalah mengambil channel ID saat sign-in dengan Google.
+		</p>
+	</div>
+
+	<!-- Fitur utama -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 03 ]</span> Fitur Utama
+			</span>
+			<span class="font-mono text-xs text-ink-muted"
+				>{features.length} item</span
+			>
+		</div>
+		<ul class="divide-y divide-rule-line">
+			{
+				features.map((f, i) => (
+					<li class="flex items-start space-x-6 p-6 md:px-12 md:py-8">
+						<span class="font-mono text-xs font-bold text-ink pt-1">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<p class="font-grotesk text-base leading-relaxed text-ink-muted max-w-3xl">
+							{f}
+						</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<!-- Tantangan teknis -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 04 ]</span> Tantangan Teknis
+			</span>
+			<span class="font-mono text-xs text-ink-muted">+++</span>
+		</div>
+		<div
+			class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule-line"
+		>
+			{
+				challenges.map((c, i) => (
+					<article
+						class:list={[
+							"p-6 md:p-10 flex flex-col space-y-6",
+							i >= 2 && "md:border-t border-rule-line",
+						]}
+					>
+						<span class="self-start font-mono text-xs border border-rule-line px-4 py-2 text-ink">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<h4 class="font-grotesk text-xl font-bold tracking-tight text-ink">
+							{c.title}
+						</h4>
+						<p class="font-grotesk text-sm leading-relaxed text-ink-muted">
+							{c.body}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Hasil model -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 05 ]</span> Hasil Model
+			</span>
+			<span class="font-mono text-xs text-ink-muted">10.036 komentar</span>
+		</div>
+
+		<div
+			class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule-line border-b border-rule-line"
+		>
+			{
+				resultSummary.map(([label, value]) => (
+					<div class="p-6 md:p-10">
+						<p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-2">
+							{label}
+						</p>
+						<p class="font-grotesk text-4xl sm:text-5xl font-semibold tracking-tightest text-ink">
+							{value}
+						</p>
+					</div>
+				))
+			}
+		</div>
+
+		<!-- Header kolom -->
+		<div
+			class="hidden md:grid grid-cols-12 border-b border-rule-line font-mono text-[11px] uppercase tracking-wider text-ink-muted"
+		>
+			<div class="col-span-4 px-12 py-3">Model</div>
+			<div class="col-span-2 px-6 py-3 border-l border-rule-line">Kelas</div>
+			<div class="col-span-2 px-6 py-3 border-l border-rule-line">
+				Precision
+			</div>
+			<div class="col-span-2 px-6 py-3 border-l border-rule-line">Recall</div>
+			<div class="col-span-2 px-6 py-3 border-l border-rule-line">F1-Score</div>
+		</div>
+
+		<div class="border border-rule-line divide-y divide-rule-line">
+			{
+				metrics.map(([model, kelas, p, r, f1]) => (
+					<div class="grid grid-cols-2 md:grid-cols-12 gap-y-2 px-6 md:px-0 py-6 md:py-0 font-mono text-xs sm:text-sm">
+						<div class="col-span-2 md:col-span-4 md:px-12 md:py-6 uppercase tracking-wider text-ink">
+							{model}
+						</div>
+						<div class="md:col-span-2 md:px-6 md:py-6 md:border-l border-rule-line text-ink-muted">
+							<span class="md:hidden text-[11px] uppercase">Kelas: </span>
+							{kelas}
+						</div>
+						<div class="md:col-span-2 md:px-6 md:py-6 md:border-l border-rule-line text-ink-muted">
+							<span class="md:hidden text-[11px] uppercase">Precision: </span>
+							{p}
+						</div>
+						<div class="md:col-span-2 md:px-6 md:py-6 md:border-l border-rule-line text-ink-muted">
+							<span class="md:hidden text-[11px] uppercase">Recall: </span>
+							{r}
+						</div>
+						<div class="md:col-span-2 md:px-6 md:py-6 md:border-l border-rule-line text-ink">
+							<span class="md:hidden text-[11px] uppercase">F1: </span>
+							{f1}
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<p
+			class="px-6 md:px-12 py-6 font-grotesk text-sm leading-relaxed text-ink-muted max-w-3xl"
+		>
+			Dataset terdiri atas 5.004 komentar normal (49,86%) dan 5.032 komentar
+			spam judi online (50,14%). Evaluasi memakai 20% dataset sebagai data uji.
+		</p>
+	</div>
+
+	<!-- Tech stack -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 06 ]</span> Tech Stack
+			</span>
+			<span class="font-mono text-xs text-ink-muted">// CORE TOOLSTACK:</span>
+		</div>
+		<div class="divide-y divide-rule-line">
+			{
+				stack.map(([layer, choice, reason]) => (
+					<div class="grid md:grid-cols-12 gap-y-2 px-6 md:px-12 py-6">
+						<div class="md:col-span-3 font-mono text-xs uppercase tracking-wider text-ink">
+							{layer}
+						</div>
+						<div class="md:col-span-4 font-mono text-xs sm:text-sm text-ink md:pr-6">
+							{choice}
+						</div>
+						<div class="md:col-span-5 font-grotesk text-sm leading-relaxed text-ink-muted">
+							{reason}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Status dan keterbatasan -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 07 ]</span> Keterbatasan
+			</span>
+			<span class="font-mono text-xs text-ink-muted">+++</span>
+		</div>
+		<div
+			class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule-line"
+		>
+			<div class="p-6 md:p-10">
+				<p class="font-mono text-[11px] uppercase tracking-wider text-ink mb-4">
+					Keterbatasan
+				</p>
+				<ul class="space-y-4 font-mono text-xs text-ink-muted">
+					{
+						limits.map((v) => (
+							<li class="flex items-start space-x-4">
+								<span class="font-bold text-ink">+</span>
+								<span>{v}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer detail -->
+	<div class="flex items-center justify-between px-6 md:px-12 py-6">
+		<span class="font-mono text-[11px] uppercase text-ink-muted">
+			{project.title} / {project.category}
+		</span>
+		<a
+			href={backHref}
+			class="font-mono text-[11px] font-bold uppercase text-ink hover:underline underline-offset-4"
+		>
+			Kembali ke karya
+		</a>
+	</div>
+</section>
