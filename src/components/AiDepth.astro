@@ -21,15 +21,16 @@
 		<article
 			class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
 		>
-			<div>
-				<div
-					class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
-				>
-					<span class="">[ 02.1 ]</span>
-					<span class="">BUSINESS MANAGEMENT</span>
-				</div>
-				<!-- Mockup Frame (dekoratif, disembunyikan dari screen reader) -->
-				<a href="/projects/actinobactere">
+			<a href="/projects/actinobactere">
+				<div>
+					<div
+						class="flex items-center justify-between font-mono text-xs text-ink-muted mb-4"
+					>
+						<span class="">[ 02.1 ]</span>
+						<span class="">BUSINESS MANAGEMENT</span>
+					</div>
+					<!-- Mockup Frame (dekoratif, disembunyikan dari screen reader) -->
+
 					<div
 						aria-hidden="true"
 						class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
@@ -77,28 +78,32 @@
 							<span class="">ORDER · PAYMENT · REPORT</span>
 						</div>
 					</div>
-				</a>
-				<a href="/projects/actinobactere">
+
 					<h3
 						class="font-grotesk project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
 					>
 						Aplikasi Manajemen Order dan Pembayaran Jasa Formatting Dokumen
 					</h3>
-				</a>
-				<p class="font-grotesk text-ink-muted text-sm leading-relaxed mb-6">
-					Aplikasi web untuk mengelola order, pembayaran, revisi, layanan, dan
-					laporan. Dashboard menampilkan ringkasan pemasukan dan pengingat
-					deadline, laporan bisa diekspor ke CSV, dan seluruh data tersimpan di
-					Supabase dengan login email dan password.
-				</p>
-				<!-- Peran: transparansi pembagian kerja -->
-			</div>
+					<p class="font-grotesk text-ink-muted text-sm leading-relaxed mb-6">
+						Aplikasi web untuk mengelola order, pembayaran, revisi, layanan, dan
+						laporan. Dashboard menampilkan ringkasan pemasukan dan pengingat
+						deadline, laporan bisa diekspor ke CSV, dan seluruh data tersimpan
+						di Supabase dengan login email dan password.
+					</p>
+				</div>
+			</a>
 			<div
 				class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
 			>
 				<span class="font-mono text-xs text-ink-muted"
 					>REACT · TYPESCRIPT · SUPABASE</span
 				>
+				<a
+					class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+					href="https://github.com/pawitran413/actinobaktere"
+				>
+					Github →
+				</a>
 			</div>
 		</article>
 		<!-- Project 02.2: OSS Auto-Fill -->
@@ -164,6 +169,12 @@
 				<span class="font-mono text-xs text-ink-muted"
 					>JAVASCRIPT · MANIFEST V3 · GOOGLE SHEETS API</span
 				>
+				<!-- <a
+					class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+					href=""
+				>
+					Github →
+				</a> -->
 			</div>
 		</article>
 	</div>
