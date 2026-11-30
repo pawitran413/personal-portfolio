@@ -1,0 +1,445 @@
+---
+interface Props {
+	demoUrl?: string; 
+	repoUrl?: string; 
+	backHref?: string;
+}
+
+const { demoUrl, repoUrl, backHref = "/#works" } = Astro.props;
+
+const project = {
+	index: "01.1",
+	category: "Business Management",
+	tags: ["React", "TypeScript", "Supabase"],
+	title: "Actinobaktere",
+	subtitle: "Aplikasi manajemen order dan pembayaran jasa formatting dokumen",
+	lead: "Dashboard web untuk mencatat order, deadline, revisi, pembayaran, dan laporan pendapatan sebuah jasa formatting dokumen.",
+};
+
+const background = [
+	"Seorang teman yang menjalankan jasa formatting dokumen meminta AI membuatkan aplikasi pencatat order. Hasilnya satu file HTML dan mengatakan data sudah disimpan tetapi tidak muncuk di device lain.",
+	"Setelah melihat dan mencoba langsung sambil membuka inspect, saya menemukan penyebabnya: semua data hanya tersimpan di localStorage browser, bukan di server. Saya lalu memindahkannya ke database supabase dengan login, tanpa mengubah tampilan dan aturan bisnisnya.",
+];
+
+const roles = {
+	me: [
+		"Mendiagnosis masalah penyimpanan data",
+		"Memutuskan pindah ke Supabase",
+		"Mengelola database dengan persetujuan pemilik bisnis",
+		"Mengerjakan bagian yang tidak bisa dikerjakan AI, seperti setup Supabase mengikuti arahannya",
+	],
+	ai: [
+		"Menulis sebagian besar kode: analisis, SQL, draf React dan TypeScript",
+		"Bekerja dari konteks dan instruksi yang saya berikan",
+		"Tampilan awal berasal dari file HTML buatan AI milik teman saya, jadi desain UI bukan hasil kerja saya",
+	],
+};
+
+const decision = {
+	title: "Supabase, bukan Google Sheets + Apps Script",
+	body: "Data aplikasi ini saling berelasi (order, layanan, revisi, pembayaran), jadi butuh foreign key dan constraint unik. Dengan Sheets, semua penjagaan itu harus ditulis sendiri di kode.",
+};
+
+const features = [
+	"Status order dengan aturan bisnis: order hanya bisa Completed jika sudah dibayar, disetujui pelanggan, dan tidak ada revisi yang menunggu.",
+	"Pengingat deadline (Overdue, Due today, Due tomorrow) dan riwayat revisi.",
+	"Laporan per bulan, tahun, rentang tanggal, atau all time, dengan grafik dan ekspor CSV.",
+	"Login satu pengguna (pemilik bisnis) tanpa halaman register.",
+];
+
+const challenges = [
+	{
+		title: "Pindah dari localStorage ke database tanpa menulis ulang aplikasi",
+		body: "Seluruh aplikasi bergantung pada satu objek data yang disimpan sinkron, sedangkan database terpecah ke banyak tabel dan bersifat async. Saya membuat lapisan pemetaan (lib/api.ts) yang menyusun baris database kembali menjadi bentuk data lama. Aturan bisnis dan komponen tampilan tidak perlu ditulis ulang. Tipenya diperiksa dengan tsc.",
+	},
+	{
+		title: "Menyimpan satu order ke beberapa tabel tanpa data setengah jadi",
+		body: "Klien Supabase tidak mendukung transaksi lintas tabel. Saya memakai fungsi PostgreSQL (save_order, add_revision) yang berjalan dalam satu transaksi. Pada uji lokal, bila satu langkah gagal, order tetap utuh.",
+	},
+	{
+		title: "Mengamankan database saat kunci publik terlihat di browser",
+		body: "Saya mengaktifkan Row Level Security, mencabut hak akses anon, dan mematikan pendaftaran serta sign-in anonim. Aturan integritas juga dipindah ke database, misalnya hanya satu pembayaran aktif per order.",
+	},
+];
+
+const beforeAfter = [
+	[
+		"Penyimpanan",
+		"localStorage di satu browser",
+		"PostgreSQL di Supabase, 5 tabel",
+	],
+	["Akses", "Tanpa login", "Login email dan password, data terkunci"],
+	[
+		"Integritas data",
+		"Aturan hanya di JavaScript",
+		"Ditambah constraint dan transaksi di database",
+	],
+	[
+		"Struktur kode",
+		"1 file HTML (823 baris)",
+		"React, Vite, TypeScript: 44 file di 13 folder",
+	],
+];
+
+const stack = [
+	[
+		"Frontend",
+		"React, Vite, TypeScript",
+		"Komponen terpisah dan tipe data eksplisit (Order, Payment, AppData) membuat perubahan lebih aman.",
+	],
+	[
+		"Styling",
+		"CSS asli di global.css",
+		"Syarat awal: tampilan harus identik dengan versi HTML.",
+	],
+	[
+		"Database",
+		"Supabase (PostgreSQL)",
+		"Data relasional butuh foreign key, constraint unik, dan transaksi.",
+	],
+	[
+		"Autentikasi",
+		"Supabase Auth, email + password",
+		"Satu akun dibuat manual, pendaftaran dimatikan.",
+	],
+	[
+		"Keamanan data",
+		"Row Level Security, hak akses anon dicabut",
+		"Kunci publik terlihat di browser, jadi pengamanan harus di database.",
+	],
+	[
+		"Penyimpanan atomik",
+		"Fungsi PostgreSQL (PL/pgSQL) lewat RPC",
+		"Menyimpan satu order menulis ke beberapa tabel sekaligus.",
+	],
+	["Deployment", "Vercel", "Gratis untuk skala kecil, deploy dari repo."],
+];
+
+const hasLinks = Boolean(demoUrl || repoUrl);
+---
+
+<section id="project-actinobaktere" class="border-b border-rule-line bg-paper">
+	<!-- Section bar -->
+	<div
+		class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-rule-line px-6 md:px-12 py-6"
+	>
+		<div class="flex items-center space-x-4">
+			<span class="font-mono text-xs font-bold text-ink"
+				>[ {project.index} ]</span
+			>
+			<h2
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				Detail Proyek
+			</h2>
+		</div>
+		<span class="font-mono text-xs text-ink-muted">/ {project.category} /</span>
+	</div>
+
+	<!-- Hero detail -->
+	<div class="border-b border-rule-line p-6 md:p-12">
+		<div class="flex flex-wrap gap-2 mb-8">
+			{
+				project.tags.map((tag) => (
+					<span class="font-mono text-[11px] uppercase tracking-wider text-ink border border-rule-line px-3 py-1.5">
+						[ {tag} ]
+					</span>
+				))
+			}
+		</div>
+
+		<h3
+			class="font-grotesk text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tightest leading-none text-ink"
+		>
+			{project.title}
+		</h3>
+		<p
+			class="mt-4 font-mono text-xs sm:text-sm uppercase tracking-wider text-ink-muted max-w-2xl"
+		>
+			{project.subtitle}
+		</p>
+		<p
+			class="mt-8 font-grotesk text-lg sm:text-xl leading-relaxed text-ink-muted max-w-2xl"
+		>
+			{project.lead}
+		</p>
+
+		<div class="mt-10 flex flex-wrap items-center gap-3">
+			{
+				demoUrl && (
+					<a
+						href={demoUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="paper-box-button border border-ink px-6 py-3.5 font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+					>
+						Lihat Demo
+					</a>
+				)
+			}
+			{
+				repoUrl && (
+					<a
+						href={repoUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="paper-box-button border border-rule-line bg-paper-dark/60 px-6 py-3.5 font-mono text-xs sm:text-sm text-ink"
+					>
+						repo-github
+					</a>
+				)
+			}
+			{
+				!hasLinks && (
+					<span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted border border-rule-line px-3 py-1.5">
+						[ Demo dan repo belum tersedia ]
+					</span>
+				)
+			}
+			<a
+				href={backHref}
+				class="paper-box-button border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink"
+			>
+				&larr; Kembali
+			</a>
+		</div>
+	</div>
+
+	<!-- Latar belakang + Peran -->
+	<div
+		class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule-line border-b border-rule-line"
+	>
+		<div class="lg:col-span-5 p-6 md:p-12">
+			<div class="flex items-center justify-between mb-6">
+				<span class="font-mono text-xs font-bold text-ink"
+					>[ A ] Latar Belakang</span
+				>
+				<span class="font-mono text-xs text-ink-muted">+++</span>
+			</div>
+			<div class="space-y-4">
+				{
+					background.map((p) => (
+						<p class="font-grotesk text-base leading-relaxed text-ink-muted">
+							{p}
+						</p>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="lg:col-span-7 divide-y divide-rule-line">
+			<div class="p-6 md:p-12">
+				<div class="flex items-center justify-between mb-6">
+					<span class="font-mono text-xs font-bold text-ink"
+						>[ B ] Peran Saya</span
+					>
+					<span class="font-mono text-[11px] uppercase text-ink-muted"
+						>Tim: belum diisi</span
+					>
+				</div>
+				<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+					{
+						roles.me.map((item) => (
+							<li class="flex items-start space-x-4">
+								<span class="font-bold text-ink">+</span>
+								<span>{item}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="p-6 md:p-12">
+				<div class="flex items-center justify-between mb-6">
+					<span class="font-mono text-xs font-bold text-ink"
+						>[ C ] Peran AI (Claude)</span
+					>
+					<span class="font-mono text-xs text-ink-muted">+++</span>
+				</div>
+				<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+					{
+						roles.ai.map((item) => (
+							<li class="flex items-start space-x-4">
+								<span class="font-bold text-ink">+</span>
+								<span>{item}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<!-- Keputusan teknis -->
+	<div class="border-b border-rule-line p-6 md:p-12">
+		<p
+			class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink-muted mb-4"
+		>
+			// Keputusan teknis
+		</p>
+		<h4
+			class="font-grotesk text-2xl sm:text-3xl font-semibold tracking-tight text-ink max-w-3xl"
+		>
+			{decision.title}
+		</h4>
+		<p
+			class="mt-4 font-grotesk text-base leading-relaxed text-ink-muted max-w-2xl"
+		>
+			{decision.body}
+		</p>
+	</div>
+
+	<!-- Fitur utama -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 02 ]</span> Fitur Utama
+			</span>
+			<span class="font-mono text-xs text-ink-muted"
+				>{features.length} item</span
+			>
+		</div>
+		<ul class="divide-y divide-rule-line">
+			{
+				features.map((f, i) => (
+					<li class="flex items-start space-x-6 p-6 md:px-12 md:py-8">
+						<span class="font-mono text-xs font-bold text-ink pt-1">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<p class="font-grotesk text-base leading-relaxed text-ink-muted max-w-3xl">
+							{f}
+						</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<!-- Tantangan teknis -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 03 ]</span> Tantangan Teknis
+			</span>
+			<span class="font-mono text-xs text-ink-muted">+++</span>
+		</div>
+		<div
+			class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule-line"
+		>
+			{
+				challenges.map((c, i) => (
+					<article class="p-6 md:p-10 flex flex-col space-y-6">
+						<span class="self-start font-mono text-xs border border-rule-line px-4 py-2 text-ink">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<h4 class="font-grotesk text-xl font-bold tracking-tight text-ink">
+							{c.title}
+						</h4>
+						<p class="font-grotesk text-sm leading-relaxed text-ink-muted">
+							{c.body}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Sebelum dan sesudah -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 04 ]</span> Sebelum dan Sesudah
+			</span>
+		</div>
+
+		<!-- Header kolom (desktop) -->
+		<div
+			class="hidden md:grid grid-cols-12 border-b border-rule-line font-mono text-[11px] uppercase tracking-wider text-ink-muted"
+		>
+			<div class="col-span-3 px-12 py-3"></div>
+			<div class="col-span-4 px-6 py-3 border-l border-rule-line">Sebelum</div>
+			<div class="col-span-5 px-6 py-3 border-l border-rule-line text-ink">
+				Sesudah
+			</div>
+		</div>
+
+		<div class="divide-y divide-rule-line">
+			{
+				beforeAfter.map(([label, before, after]) => (
+					<div class="grid md:grid-cols-12">
+						<div class="md:col-span-3 px-6 md:px-12 pt-6 md:py-6 font-mono text-xs uppercase tracking-wider text-ink">
+							{label}
+						</div>
+						<div class="md:col-span-4 px-6 py-2 md:py-6 md:border-l border-rule-line font-mono text-xs sm:text-sm text-ink-muted">
+							<span class="md:hidden text-[11px] uppercase text-ink-muted">
+								Sebelum:{" "}
+							</span>
+							{before}
+						</div>
+						<div class="md:col-span-5 px-6 pb-6 pt-2 md:py-6 md:border-l border-rule-line font-mono text-xs sm:text-sm text-ink">
+							<span class="md:hidden text-[11px] uppercase text-ink-muted">
+								Sesudah:{" "}
+							</span>
+							{after}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Tech stack -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 05 ]</span> Tech Stack
+			</span>
+			<span class="font-mono text-xs text-ink-muted">// CORE TOOLSTACK:</span>
+		</div>
+		<div class="divide-y divide-rule-line">
+			{
+				stack.map(([layer, choice, reason]) => (
+					<div class="grid md:grid-cols-12 gap-y-2 px-6 md:px-12 py-6">
+						<div class="md:col-span-3 font-mono text-xs uppercase tracking-wider text-ink">
+							{layer}
+						</div>
+						<div class="md:col-span-4 font-mono text-xs sm:text-sm text-ink md:pr-6">
+							{choice}
+						</div>
+						<div class="md:col-span-5 font-grotesk text-sm leading-relaxed text-ink-muted">
+							{reason}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Footer detail -->
+	<div class="flex items-center justify-between px-6 md:px-12 py-6">
+		<span class="font-mono text-[11px] uppercase text-ink-muted">
+			{project.title} / {project.category}
+		</span>
+		<a
+			href={backHref}
+			class="font-mono text-[11px] font-bold uppercase text-ink hover:underline underline-offset-4"
+		>
+			Kembali ke karya
+		</a>
+	</div>
+</section>
