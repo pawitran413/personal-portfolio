@@ -1,3 +1,7 @@
+---
+import PlaceholderCard from "./PlaceholderCard.snippet.astro";
+---
+
 <section class="border-b border-rule-line bg-paper" id="works">
 	<!-- Section Header Bar -->
 	<div
@@ -30,6 +34,7 @@
 					</div>
 					<!-- Mockup Frame -->
 					<div
+						aria-hidden="true"
 						class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
 					>
 						<div
@@ -94,9 +99,91 @@
 			</div>
 		</article>
 
-		<!-- Project 02 -->
 		<article
 			class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors"
+		>
+			<a href="/projects/kasku">
+				<div>
+					<div
+						class="flex flex-wrap items-center justify-between gap-x-4 font-mono text-xs text-ink-muted mb-4"
+					>
+						<span class="">[ 01.3 ]</span>
+						<span class="">EXPENSE TRACKER / DALAM PENGEMBANGAN</span>
+					</div>
+					<!-- Mockup Frame (dekoratif, disembunyikan dari screen reader) -->
+					<div
+						aria-hidden="true"
+						class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
+					>
+						<div
+							class="flex justify-between items-start font-mono text-[11px] text-ink-muted"
+						>
+							<span class="">KASKU</span>
+							<span class="">+++</span>
+						</div>
+						<!-- Wireframe dashboard: total bulan ini + tiga ringkasan -->
+						<div class="my-auto space-y-3 max-w-72 w-full mx-auto">
+							<div class="border border-rule-line bg-paper/60 p-2">
+								<p class="font-mono text-[10px] text-ink-muted">
+									TOTAL BULAN INI
+								</p>
+								<div class="h-1 w-full bg-ink/10 mt-2">
+									<div class="h-1 w-2/3 bg-ink/80"></div>
+								</div>
+							</div>
+							<div class="grid grid-cols-3 gap-2">
+								<div class="border border-rule-line bg-paper/60 p-2">
+									<p class="font-mono text-[10px] text-ink-muted">HARI INI</p>
+									<div class="h-1 w-1/2 bg-ink/20 mt-2"></div>
+								</div>
+								<div class="border border-rule-line bg-paper/60 p-2">
+									<p class="font-mono text-[10px] text-ink-muted">RATA-RATA</p>
+									<div class="h-1 w-2/3 bg-ink/20 mt-2"></div>
+								</div>
+								<div class="border border-rule-line bg-paper/60 p-2">
+									<p class="font-mono text-[10px] text-ink-muted">TERBESAR</p>
+									<div class="h-1 w-3/4 bg-ink/20 mt-2"></div>
+								</div>
+							</div>
+						</div>
+						<div
+							class="flex justify-between items-center font-mono text-[10px] text-ink-muted pt-2 border-t border-rule-line"
+						>
+							<span class="">EXPRESS + POSTGRESQL</span>
+							<span class="">MULTI-USER</span>
+						</div>
+					</div>
+
+					<h3
+						class="font-grotesk project-headline text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3"
+					>
+						Aplikasi Pencatat Pengeluaran Multi-User dengan Ringkasan Bulanan
+					</h3>
+					<p class="font-grotesk text-ink-muted text-sm leading-relaxed mb-6">
+						Aplikasi web pencatat pengeluaran, menggantikan Google Sheets dan
+						Apps Script yang sebelumnya saya pakai, karena butuh ringkasan
+						pengeluaran tanpa membuka sheet. Backend Express dengan raw SQL ke
+						PostgreSQL, dan berencana dimigrasi ke ORM sebagai pembanding.
+					</p>
+				</div>
+			</a>
+			<div
+				class="pt-4 border-t border-rule-line-subtle flex items-center justify-between"
+			>
+				<span class="font-mono text-xs text-ink-muted"
+					>REACT · EXPRESS · POSTGRESQL</span
+				>
+				<a
+					class="paper-box-button border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider"
+					href="https://github.com/pawitran413/kasku-expense-tracker"
+					>Github →</a
+				>
+			</div>
+		</article>
+
+		<!-- Project 03 -->
+		<article
+			class="project-card p-6 md:p-12 flex flex-col justify-between hover:bg-paper-dark/30 transition-colors lg:border-t lg:border-rule-line max-lg:border-b-0"
 		>
 			<div>
 				<div
@@ -107,6 +194,7 @@
 				</div>
 				<!-- Mockup Frame -->
 				<div
+					aria-hidden="true"
 					class="project-image-box w-full aspect-16/10 bg-paper-dark border border-rule-line mb-6 p-6 flex flex-col justify-between relative overflow-hidden"
 				>
 					<div
@@ -168,5 +256,7 @@
 				</a>
 			</div>
 		</article>
+
+		<PlaceholderCard />
 	</div>
 </section>
