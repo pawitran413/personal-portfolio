@@ -1,11 +1,12 @@
 ---
 /**
  * ProjectDetailKasku.astro
- * Detail projek: KasKu (pencatat pengeluaran multi-user, dalam pengembangan).
+ * Detail projek: KasKu (pencatat pengeluaran multi-user, sudah live, fitur masih dikembangkan).
  * UI mengikuti DESIGN.md dan struktur yang sama dengan komponen detail sebelumnya,
  * tanpa section Sebelum dan Sesudah.
  *
- * Sumber: portfolio-kasku.md. Tautan demo dan repo belum ada, jadi opsional.
+ * Sumber: portfolio-kasku.md dan DEPLOYMENT.md.
+ * Tautan demo dan repo punya nilai bawaan, bisa ditimpa lewat props.
  */
 
 interface Props {
@@ -14,12 +15,16 @@ interface Props {
 	backHref?: string;
 }
 
-const { demoUrl, repoUrl, backHref = "/#works" } = Astro.props;
+const {
+	demoUrl = "https://kasku.pwtrn.dev",
+	repoUrl = "https://github.com/pawitran413/kasku-expense-tracker",
+	backHref = "/#works",
+} = Astro.props;
 
 const project = {
 	index: "01.3",
 	category: "Expense Tracker · Full-Stack",
-	tags: ["Dalam pengembangan", "React", "Express", "PostgreSQL"],
+	tags: ["Live", "Dalam pengembangan", "React", "Express", "PostgreSQL"],
 	title: "KasKu",
 	subtitle: "Aplikasi pencatat pengeluaran multi-user dengan ringkasan bulanan",
 	lead: "Aplikasi web untuk mencatat pengeluaran per kategori, dengan dashboard ringkasan bulanan dan riwayat transaksi.",
@@ -123,11 +128,64 @@ const stack = [
 		"PostgreSQL, 3 tabel",
 		"Tabel users, categories, dan transactions.",
 	],
+	[
+		"Deployment",
+		"Azure VPS, Nginx, PM2, Cloudflare Pages",
+		"Backend self-hosted dengan HTTPS, frontend di Cloudflare Pages.",
+	],
+];
+
+const deployFlow = [
+	"Browser",
+	"Cloudflare Pages (frontend)",
+	"Nginx + HTTPS (VPS)",
+	"Express (PM2) + PostgreSQL",
+];
+
+const deployComponents = [
+	[
+		"Frontend",
+		"Cloudflare Pages",
+		"React (Vite) di kasku.pwtrn.dev, build dan deploy otomatis dari GitHub.",
+	],
+	[
+		"Server",
+		"VPS Azure, Ubuntu 24.04",
+		"2 vCPU dan RAM 1 GB, ditambah swap 2 GB agar install dan build tidak kehabisan memori.",
+	],
+	[
+		"Reverse proxy",
+		"Nginx + Let's Encrypt",
+		"Melayani api.kasku.pwtrn.dev lewat HTTPS, sertifikat diperpanjang otomatis.",
+	],
+	[
+		"Process manager",
+		"PM2",
+		"Auto-restart saat memori melewati batas dan hidup kembali setelah reboot.",
+	],
+	[
+		"Database",
+		"PostgreSQL di server yang sama",
+		"Hanya menerima koneksi lokal, migrasi dijalankan manual lewat file .sql.",
+	],
+	[
+		"DNS",
+		"Name.com, IP publik static",
+		"IP static supaya record DNS tidak rusak setelah VM di-deallocate.",
+	],
+];
+
+const deployNotes = [
+	"Express berada di belakang Nginx, jadi trust proxy diaktifkan agar rate limiter membaca IP pengguna yang asli, bukan IP Nginx.",
+	"Port aplikasi dan database tidak dibuka ke internet, hanya port 80 dan 443 untuk web serta SSH untuk akses admin.",
+	"Variabel lingkungan (rahasia JWT, URL database) disimpan di file .env dengan izin terbatas dan tidak masuk Git.",
+	"CORS dibatasi ke satu origin frontend yang persis sama dengan domain produksi.",
 ];
 
 const verified = [
-	"Fitur inti sudah berjalan di lokal.",
+	"Fitur inti berjalan di lokal dan di produksi (frontend dan backend sudah di-deploy).",
 	"API kategori dan transaksi sudah lengkap (tambah, ubah, hapus, daftar dengan paginasi dan filter).",
+	"HTTPS aktif di frontend dan backend dengan domain sendiri.",
 ];
 
 const pending = [
@@ -135,14 +193,16 @@ const pending = [
 	"Manajemen kategori dari UI (tombol Tambah Kategori belum berfungsi)",
 	"Budget yang bisa diatur pengguna (masih nilai tetap)",
 	"Sapaan dashboard dari data pengguna (masih nilai tetap)",
-	"Test dan CI",
-	"Deployment dan tautan demo",
+	"Test dan CI/CD",
+	"Hardening server (firewall, SSH, fail2ban)",
+	"Backup database otomatis dan monitoring uptime",
 ];
 
 const limits = [
 	"Token JWT disimpan di localStorage dan berlaku 1 jam.",
-	"Aplikasi baru mencatat rupiah bulat, belum menangani nominal desimal.",
 	"Raw SQL belum dimigrasi ke ORM (masih rencana).",
+	"Deployment dilakukan manual lewat SSH, belum ada pipeline otomatis untuk backend.",
+	"Backend dan database berbagi satu VPS kecil, belum ada backup di luar server.",
 ];
 
 const hasLinks = Boolean(demoUrl || repoUrl);
@@ -462,15 +522,83 @@ const hasLinks = Boolean(demoUrl || repoUrl);
 		</div>
 	</div>
 
-	<!-- Status dan keterbatasan -->
-	<!-- <div class="border-b border-rule-line">
+	<!-- Deployment -->
+	<div class="border-b border-rule-line">
 		<div
 			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
 		>
 			<span
 				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
 			>
-				<span class="font-bold">[ 06 ]</span> Status dan Keterbatasan
+				<span class="font-bold">[ 06 ]</span> Deployment
+			</span>
+			<span class="font-mono text-xs text-ink-muted">+++</span>
+		</div>
+
+		<!-- Alur deployment -->
+		<div
+			class="grid md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-rule-line border-b border-rule-line"
+		>
+			{
+				deployFlow.map((node, i) => (
+					<div class="p-6 md:p-10 flex flex-col space-y-4">
+						<span class="self-start font-mono text-xs border border-rule-line px-4 py-2 text-ink">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-ink">
+							{node}
+						</p>
+					</div>
+				))
+			}
+		</div>
+
+		<!-- Komponen -->
+		<div class="divide-y divide-rule-line border-b border-rule-line">
+			{
+				deployComponents.map(([layer, choice, reason]) => (
+					<div class="grid md:grid-cols-12 gap-y-2 px-6 md:px-12 py-6">
+						<div class="md:col-span-3 font-mono text-xs uppercase tracking-wider text-ink">
+							{layer}
+						</div>
+						<div class="md:col-span-4 font-mono text-xs sm:text-sm text-ink md:pr-6">
+							{choice}
+						</div>
+						<div class="md:col-span-5 font-grotesk text-sm leading-relaxed text-ink-muted">
+							{reason}
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<!-- Catatan -->
+		<div class="p-6 md:p-12">
+			<p class="font-mono text-[11px] uppercase tracking-wider text-ink mb-4">
+				Keputusan dan catatan
+			</p>
+			<ul class="space-y-4 font-mono text-xs sm:text-sm text-ink-muted">
+				{
+					deployNotes.map((n) => (
+						<li class="flex items-start space-x-4">
+							<span class="font-bold text-ink">+</span>
+							<span>{n}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	<!-- Status dan keterbatasan -->
+	<div class="border-b border-rule-line">
+		<div
+			class="flex items-center justify-between border-b border-rule-line px-6 md:px-12 py-6"
+		>
+			<span
+				class="font-mono text-xs sm:text-sm uppercase tracking-widest text-ink"
+			>
+				<span class="font-bold">[ 07 ]</span> Status dan Keterbatasan
 			</span>
 			<span class="font-mono text-xs text-ink-muted">+++</span>
 		</div>
@@ -523,7 +651,7 @@ const hasLinks = Boolean(demoUrl || repoUrl);
 				</ul>
 			</div>
 		</div>
-	</div> -->
+	</div>
 
 	<!-- Footer detail -->
 	<div class="flex items-center justify-between px-6 md:px-12 py-6">
